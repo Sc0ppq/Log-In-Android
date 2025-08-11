@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">LoginTest</string>
+    <string name="switch_dark_light_mode">Switch Dark/Light Mode</string>
+    <string name="username_or_email">Username or email</string>
+    <string name="password">Password</string>
+    <string name="show_password">Show password</string>
+    <string name="login">Login</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="don_t_have_an_account">Don\'t have an account?</string>
+    <string name="sign_up">Sign up</string>
+    <string name="or">OR</string>
+    <string name="sign_up_with_social_networks">Sign up with Social Networks</string>
+    <string name="facebook_icon">Facebook Icon</string>
+    <string name="google_icon">Google Icon</string>
+    <string name="instagram_icon">Instagram Icon</string>
+</resources>
