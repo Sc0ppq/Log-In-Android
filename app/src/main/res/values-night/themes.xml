@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ProjectXML" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your dark theme here. -->
+        <item name="colorPrimary">@color/color1</item>
+        <item name="colorOnPrimary">@color/color3</item>
+        <item name="android:colorBackground">@color/color3</item>
+        <item name="colorSurface">@color/color1</item>
+        <item name="android:textColorPrimary">@color/color3</item>
+    </style>
+</resources>
