@@ -18,7 +18,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.example.projectcompose.Prefs
 import com.example.projectcompose.database.AppDatabase
-import com.example.projectxml.database.User
+import com.example.projectcompose.database.User
 import kotlinx.coroutines.launch
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -38,7 +38,7 @@ fun LoginScreen(
     var password by rememberSaveable { mutableStateOf("") }
     var showPassword by rememberSaveable { mutableStateOf(false) }
 
-    // prefill username din SharedPreferences
+    // prefill username from SharedPreferences
     LaunchedEffect(Unit) {
         Prefs.getUsername(ctx)?.let { username = it }
     }

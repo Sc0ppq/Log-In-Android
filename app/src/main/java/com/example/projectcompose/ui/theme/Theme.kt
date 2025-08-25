@@ -19,7 +19,10 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = color1,
     onSurfaceVariant = color3,
     outline = color1,
-    onBackground = color1
+    onBackground = color1,
+    onPrimaryContainer = color1,
+    primaryContainer = color3,
+    secondary = color2
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -31,13 +34,16 @@ private val LightColorScheme = lightColorScheme(
     onSurfaceVariant = color1,
     outline = color3,
     onBackground = color3,
+    onPrimaryContainer = color3,
+    primaryContainer = color1,
+    secondary = color2
 
 )
 
 @Composable
 fun ProjectComposeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
