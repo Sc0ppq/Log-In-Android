@@ -1,6 +1,12 @@
 package com.example.projectcompose.activities
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Application
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.annotation.RequiresPermission
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -66,6 +72,31 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
             val now = System.currentTimeMillis()
             val cached = dao.getOnce()
+            val online = isOnline(getApplication())
+
+            if (!online) {
+                if (cached != null) {
+                    // local data -> show banner, no fetch
+                    state = state.copy(
+                        loading = false,
+                        error = null,
+                        notice = "No internet — showing latest saved data"
+                    )
+                } else {
+                    // no data
+                    state = state.copy(
+                        loading = false,
+                        error = "No internet and no cached data",
+                        notice = null
+                    )
+                }
+                return@launch
+            }
+
+            // we are online here, clear previous offline notice
+            state = state.copy(notice = null)
+
+
             val isFresh = cached != null && now - cached.updatedAt < ttlMinutes * 60_000
 
             // if we have cache, no more loading spinner
@@ -76,7 +107,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
             if (isFresh) {
                 // fresh cache, no need to re-fetch
-                state = state.copy(loading = false)
+                state = state.copy(loading = false, notice = null)
                 return@launch
             }
 
@@ -132,5 +163,15 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                 minC = d.tempMin[i].roundToInt()
             )
         }
+    }
+
+
+    private fun isOnline(context: Context): Boolean {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        // INTERNET + VALIDATED => internet access
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 }
